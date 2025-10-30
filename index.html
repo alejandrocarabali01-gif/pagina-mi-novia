@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Para Ti 💖</title>
+
+  <style>
+    :root{
+      --rosa-1: #f8cdda;
+      --rosa-2: #f9a1bc;
+      --accent: #f06292;
+      --accent-dark:#ec407a;
+      --card-bg: rgba(255,255,255,0.98);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      background: linear-gradient(135deg, var(--rosa-1), var(--rosa-2));
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction: column;
+      transition: background 0.8s ease;
+    }
+
+    /* 💌 LOGIN */
+    .login-section{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+    }
+
+    .login-card{
+      width:360px;
+      max-width:92%;
+      background: var(--card-bg);
+      border-radius:16px;
+      padding:34px 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      text-align:center;
+      position:relative;
+      animation: appear 600ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes appear{
+      from { opacity: 0; transform: translateY(-18px) scale(.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .profile-frame{
+      width:128px;
+      height:128px;
+      border-radius:50%;
+      margin:0 auto 16px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: conic-gradient(from 180deg, #ff9db6, #ff6f91, #ff4b77, #ff9db6);
+      padding:6px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .profile-frame .login-img{
+      width:100%;
+      height:100%;
+      border-radius:50%;
+      object-fit:cover;
+      border:4px solid white;
+    }
+
+    h1{
+      margin:6px 0;
+      font-size:22px;
+      color:var(--accent);
+    }
+
+    p.lead{
+      margin:0 0 18px;
+      color:#6b4a57;
+      font-size:13px;
+    }
+
+    .campo{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      margin-top:6px;
+    }
+
+    input#nombre{
+      width:78%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #e6d3d8;
+      outline:none;
+      font-size:14px;
+      text-align:center;
+      transition: box-shadow .18s, border-color .18s;
+    }
+
+    input#nombre:focus{
+      border-color: rgba(240,98,146,0.85);
+      box-shadow: 0 4px 14px rgba(240,98,146,0.12);
+    }
+
+    button.btn{
+      padding:9px 14px;
+      background: linear-gradient(180deg,var(--accent), var(--accent-dark));
+      color:white;
+      border:none;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(236,64,122,0.18);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+
+    button.btn:hover{ transform: translateY(-3px); box-shadow: 0 10px 26px rgba(236,64,122,0.22); }
+
+    /* 💗 GALERÍA */
+    .galeria-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 10px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .galeria-section h2 {
+      color: #d6336c;
+      margin-bottom: 25px;
+      font-size: 22px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .foto {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .foto:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(255,105,135,0.25);
+    }
+
+    .foto img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 3px solid #ffb6c1;
+    }
+
+    .foto p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #5a2a2a;
+      background: #fff0f5;
+      border-radius: 8px;
+      padding: 8px;
+      font-style: italic;
+    }
+
+    @media (max-width:420px){
+      .login-card{ padding:24px; width:92%; }
+      h1{ font-size:20px; }
+      .profile-frame{ width:104px; height:104px; padding:5px; }
+      .login-img{ border-width:3px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 💌 LOGIN -->
+  <main class="login-section" id="login">
+    <article class="login-card">
+      <div class="profile-frame">
+        <img src="imagenes/perfil.jpg" alt="Foto perfil" class="login-img">
+      </div>
+      <h1>💕 Bienvenida 💕</h1>
+      <p class="lead">Ingresa tu nombre para descubrir algo especial...</p>
+      <div class="campo">
+        <input id="nombre" type="text" placeholder="Tu nombre...">
+        <button class="btn" id="entrarBtn">Entrar 💌</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- 💞 GALERÍA -->
+  <section class="galeria-section" id="galeria">
+    <h2>💖 Mis razones por las que me enamoré de ti 💖</h2>
+    <div class="galeria">
+
+      <div class="foto">
+        <img src="imagenes/foto1.jpg" alt="">
+        <p>Desde el primer día en que te vi y empecé a interactuar contigo, hubo algo en ti que me atrapó. Tu sonrisa y tus ojos tenían algo especial que no se explica con palabras. ✨</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto2.jpg" alt="">
+        <p>Con el paso del tiempo, mientras te iba conociendo más, descubrí la clase de persona que eres. Cada conversación, cada gesto, cada detalle me mostraban que eras mucho más de lo que imaginaba. 💕</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto3.jpg" alt="">
+        <p>Hubo un momento que me desmotivó, y aunque hoy lo recuerdo con una sonrisa, en su momento me dolió. Descubrí que te gustaba un amigo mío, y aunque ustedes comenzaron su historia, dentro de mí ya sentía algo por ti. 💔</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto4.jpg" alt="">
+        <p>El tiempo pasó, Isabel, y algo dentro de mí empezó a cambiar. Sin proponérmelo, me fui encariñando contigo. Era como si por fin hubiera encontrado a esa persona que uno busca sin saber exactamente qué busca. 🌹</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto5.jpg" alt="">
+        <p>Mi primo Santiago sabía lo que sentía por ti. Él siempre me decía: “mano, dígale sin miedo”. Pero yo no quería arriesgar una amistad tan linda. Pensaba: ¿y si no siente lo mismo? ¿y si la pierdo? 💭</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto6.jpg" alt="">
+        <p>Hasta que un día me di cuenta de que tú también sentías algo por mí. Ese momento lo cambió todo, y fue ahí cuando comencé a verte de una manera aún más especial. ❤️</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto7.jpg" alt="">
+        <p>El tiempo siguió su curso, y entre conversaciones y risas fui conociendo cada parte de ti. Llegó un punto en el que ya no era solo gusto... era amor. Eres una mujer increíble, inteligente, buena hija, estudiosa, y con un corazón precioso. 💞</p>
+      </div>
+
+      <div class="foto">
+        <img src="imagenes/foto8.jpg" alt="">
+        <p>Hoy, después de tanto tiempo, puedo decirlo con el alma: cada día me sigues gustando más, y cada día me enamoro más de ti. 💘</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🎵 Música romántica -->
+  <audio id="musica" loop preload="auto">
+    <source src="imagenes/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('entrarBtn');
+      const input = document.getElementById('nombre');
+      btn.addEventListener('click', iniciar);
+      input.addEventListener('keydown', e => { if(e.key === 'Enter') iniciar(); });
+    });
+
+    function iniciar(){
+      const nombre = (document.getElementById('nombre').value || '').trim().toLowerCase();
+      if(!nombre){
+        alert('Escribe el nombre por favor 💖');
+        return;
+      }
+      if(nombre === 'xodo'){
+        const login = document.getElementById('login');
+        const galeria = document.getElementById('galeria');
+        login.style.opacity = '0';
+        setTimeout(()=>{
+          login.style.display = 'none';
+          galeria.style.display = 'flex';
+          document.body.style.background = 'linear-gradient(145deg,#f9e1e4,#fcd6e1)';
+          window.scrollTo(0,0);
+
+          // 🎶 Reproducir música
+          const musica = document.getElementById('musica');
+          musica.volume = 0.4;
+          musica.play().catch(err => console.log(err));
+        },600);
+      } else {
+        alert('Nombre incorrecto 💔');
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
